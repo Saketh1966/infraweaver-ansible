@@ -1,0 +1,14 @@
+---
+- name: Detect and idempotently remediate configuration drift across sandbox hosts
+  hosts: all
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../policies/baseline_hardening.yml
+  roles:
+    - baseline_hardening
+  post_tasks:
+    - name: Verify sshd syntax before completion
+      ansible.builtin.command: sshd -t
+      changed_when: false
+      tags: [verify]

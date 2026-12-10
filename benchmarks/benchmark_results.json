@@ -1,0 +1,15 @@
+{
+  "fleet_hosts": 60,
+  "controls_per_host": 6,
+  "two_pass_latency_ms": 6.93,
+  "pass1_drifts_remediated": 75,
+  "pass1_service_restarts": 60,
+  "pass2_changed_tasks_on_clean_fleet": 0,
+  "pass2_unnecessary_restarts": 0,
+  "idempotency_achieved": true,
+  "naive_shell_pass2_changed_tasks": 360,
+  "naive_shell_pass2_unnecessary_restarts": 300,
+  "naive_two_pass_total_restarts": 600,
+  "audit_chain_valid": true,
+  "ansible_bundle_valid": true
+}

@@ -1,0 +1,16 @@
+services:
+  ansible-target-sandbox:
+    image: ubuntu:24.04
+    command: ["sleep", "infinity"]
+    container_name: infraweaver-sandbox-node
+
+  infraweaver-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      INFRAWEAVER_DB_PATH: /app/data/infraweaver.db
+      INFRAWEAVER_API_KEY: ${INFRAWEAVER_API_KEY:-dev-infraweaver-key-change-me}
+    volumes:
+      - ./data:/app/data
+      - ./automation/ansible:/app/automation/ansible

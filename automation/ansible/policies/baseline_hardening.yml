@@ -1,0 +1,26 @@
+baseline_version: "2026.12"
+controls:
+  sshd_permit_root_login:
+    expected: "no"
+    severity: CRITICAL
+    handler: "Restart sshd"
+  ufw_enabled:
+    expected: true
+    severity: CRITICAL
+    handler: "Reload ufw"
+  sysctl_ip_forward:
+    expected: 0
+    severity: HIGH
+    handler: "Apply sysctl"
+  tls_min_version:
+    expected: "1.3"
+    severity: HIGH
+    handler: "Reload nginx"
+  nginx_server_tokens:
+    expected: "off"
+    severity: MEDIUM
+    handler: "Reload nginx"
+  auditd_running:
+    expected: true
+    severity: CRITICAL
+    handler: "Restart auditd"

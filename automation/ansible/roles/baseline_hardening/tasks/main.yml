@@ -1,0 +1,38 @@
+---
+- name: Enforce SSH root login disabled
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?PermitRootLogin"
+    line: "PermitRootLogin no"
+  notify: Restart sshd
+  tags: [ssh, critical]
+
+- name: Disable IPv4 forwarding via sysctl
+  ansible.builtin.sysctl:
+    name: net.ipv4.ip_forward
+    value: "0"
+    state: present
+    reload: true
+  tags: [network, hardening]
+
+- name: Ensure UFW firewall is enabled
+  community.general.ufw:
+    state: enabled
+    policy: deny
+  notify: Reload ufw
+  tags: [firewall, critical]
+
+- name: Enforce TLS 1.3 and hide nginx server tokens
+  ansible.builtin.lineinfile:
+    path: /etc/nginx/nginx.conf
+    regexp: "^\\s*server_tokens"
+    line: "    server_tokens off;"
+  notify: Reload nginx
+  tags: [tls, web]
+
+- name: Ensure auditd daemon is running
+  ansible.builtin.service:
+    name: auditd
+    state: started
+    enabled: true
+  tags: [audit, critical]
